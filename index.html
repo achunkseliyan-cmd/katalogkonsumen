@@ -852,10 +852,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <span class="hidden sm:inline">Bagikan WA</span>
         </button>
 
-        <button onclick="openAdminModal()" title="Kelola Data &amp; Sinkronisasi Excel Shopee" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-medium bg-brand-brown text-brand-gold-light hover:bg-brand-brown-light active:scale-95 transition shadow-sm">
+         <button id="btnKelolaData" onclick="openAdminModal()" title="Kelola Data &amp; Sinkronisasi Excel Shopee" class="hidden items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-medium bg-brand-brown text-brand-gold-light hover:bg-brand-brown-light active:scale-95 transition shadow-sm">
           <i class="fa-solid fa-sliders text-brand-gold"></i>
           <span class="hidden md:inline">Kelola Data</span>
         </button>
+        <script>
+          if (new URLSearchParams(location.search).get('admin') === '1') {
+            document.getElementById('btnKelolaData')?.classList.remove('hidden');
+            document.getElementById('btnKelolaData')?.classList.add('inline-flex');
+          }
+        </script>
       </div>
     </div>
   </header>
